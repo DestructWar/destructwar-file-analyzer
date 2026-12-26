@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DestructWar File Analyzer</title>
+<meta name="description" content="Checksums, file type detection, metadata and duplicates. Everything stays on your device.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; worker-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="ds/ds.css">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="bar">
+  <h1 class="brand"><i data-icon="file-search"></i><div>File Analyzer <span>DestructWar</span></div></h1>
+  <div class="end">
+    <button class="btn" id="pick"><i data-icon="file-plus"></i>Add files</button><button class="btn" id="pick-folder"><i data-icon="folder-plus"></i>Add folder</button>
+    <input type="file" id="files" multiple hidden><input type="file" id="folder" webkitdirectory hidden>
+  </div>
+</header>
+<section class="start" id="start">
+  <div class="drop" id="drop"><i data-icon="file-search" class="xl"></i><h2>Drop files or folders here</h2><p class="muted">Get SHA-256 and SHA-512 checksums, the real file type, metadata and exact duplicates. Files are read on this device and never sent anywhere.</p><button class="btn primary" id="pick-2">Choose files</button></div>
+</section>
+<main id="main" hidden>
+  <section class="left">
+    <div class="tools">
+      <div class="seg" id="view" role="group" aria-label="View"><button data-value="all">All</button><button data-value="dup">Duplicates</button><button data-value="odd">Type mismatch</button></div>
+      <label class="search grow"><span class="sr">Filter</span><i data-icon="search"></i><input id="q" class="input" type="search" placeholder="Filter by name, type or hash" autocomplete="off" spellcheck="false"></label>
+      <button class="btn" id="hash-all" hidden><i data-icon="hash"></i>Hash all</button>
+      <button class="btn" id="export"><i data-icon="download"></i>Export</button><button class="btn ghost square" id="clear" data-tip="Remove all from the list" aria-label="Remove all from the list"><i data-icon="trash"></i></button>
+    </div>
+    <div class="cols small muted" id="cols"><button data-sort="path">Name</button><button data-sort="type">Detected type</button><button data-sort="size">Size</button><span>SHA-256</span></div>
+    <div class="list" id="list" tabindex="0" aria-label="Files"></div>
+    <div class="empty" id="none" hidden></div>
+    <footer class="foot small muted"><span id="summary" role="status"></span><div class="meter grow" id="progress" hidden><i></i></div></footer>
+  </section>
+  <aside class="side" id="side" aria-label="File details"></aside>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>

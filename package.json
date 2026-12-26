@@ -1,0 +1,40 @@
+{
+  "name": "destructwar-file-analyzer",
+  "version": "1.0.0",
+  "description": "SHA-256 and SHA-512 checksums, signature based type detection, metadata and duplicate finding, entirely on your device.",
+  "license": "MIT",
+  "author": "DestructWar",
+  "type": "module",
+  "private": true,
+  "homepage": "https://destructwar.github.io/destructwar-file-analyzer/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/DestructWar/destructwar-file-analyzer.git"
+  },
+  "bugs": "https://github.com/DestructWar/destructwar-file-analyzer/issues",
+  "keywords": [
+    "checksum",
+    "sha256",
+    "sha512",
+    "mime-types",
+    "file-analysis",
+    "duplicate-files",
+    "file-metadata",
+    "privacy",
+    "offline",
+    "javascript"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node scripts/serve.js",
+    "test": "node --test \"test/*.test.js\"",
+    "typecheck": "tsc -p .",
+    "screenshots": "node scripts/screenshots.js"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^7.1.2"
+  }
+}
